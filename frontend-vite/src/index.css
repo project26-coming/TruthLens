@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tl-bg: #F9F9F9;
+  --tl-surface: #FFFFFF;
+  --tl-ink: #0A0A0A;
+  --tl-ink-2: #171717;
+  --tl-muted: #6B7280;
+  --tl-border: #E5E7EB;
+  --tl-soft: #F3F4F6;
+  --tl-green: #16A34A;
+  --tl-yellow: #F59E0B;
+  --tl-red: #DC2626;
+  --tl-butter: #FEF3C7;
+}
+
+body {
+  margin: 0;
+  background: var(--tl-bg);
+  color: var(--tl-ink-2);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: 'Cabinet Grotesk', 'IBM Plex Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.overline {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--tl-muted);
+}
+
+/* Shadcn CSS variable overrides */
+@layer base {
+  :root {
+    --background: 0 0% 97.6%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 4%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 0 0% 95%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 0% 9%;
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* Trust meter colors */
+.trust-reliable { color: var(--tl-green); border-color: var(--tl-green); }
+.trust-yellow { color: var(--tl-yellow); border-color: var(--tl-yellow); }
+.trust-red { color: var(--tl-red); border-color: var(--tl-red); }
+.trust-bg-reliable { background: #DCFCE7; }
+.trust-bg-yellow { background: #FEF3C7; }
+.trust-bg-red { background: #FEE2E2; }
+
+/* Grid borders technique */
+.grid-borders > * {
+  border-right: 1px solid var(--tl-border);
+  border-bottom: 1px solid var(--tl-border);
+}
+
+/* Custom loader */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.scan-line {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scan-line::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tl-ink), transparent);
+  animation: scan 1.6s linear infinite;
+}
+
+/* Hover lift */
+.card-lift {
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--tl-ink);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--tl-ink);
+  outline-offset: 2px;
+}

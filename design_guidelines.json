@@ -1,0 +1,104 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4: Swiss & High-Contrast",
+  "domain": "Fact-checking & AI Verification SaaS",
+  "instructions_to_main_agent": [
+    "Build a clean, high-contrast UI focused on trust, transparency, and data clarity.",
+    "Do NOT use 'Inter' for headings. Use 'Cabinet Grotesk'. Use 'IBM Plex Sans' for body.",
+    "Implement 'Grid Borders' style for dashboards: containers with border-collapse and 1px inner borders. Eliminate unnecessary soft shadows to maintain an auditable, technical aesthetic.",
+    "Rely strictly on the functional color palette for the Trust Meter: Green (Reliable), Yellow (Needs Verification), Red (Highly Suspicious). Do not use these colors for decoration elsewhere.",
+    "Use generous padding (p-8 to p-12) for layout breathing room.",
+    "All buttons, inputs, and interactive elements MUST have a 'data-testid' attribute in kebab-case (e.g., 'submit-text-verification-button').",
+    "Use Shadcn UI components but strip away the default Vercel look. Make them flat with sharp or slightly rounded corners (max 4px radius).",
+    "Remember that the project uses .js files (React with JS, not TSX). Provide components as JavaScript."
+  ],
+  "typography": {
+    "fonts": {
+      "headings": "Cabinet Grotesk, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "import_links": [
+      "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');",
+      "@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&display=swap');"
+    ],
+    "rules": [
+      "No Inter, Roboto, or Open Sans for headings.",
+      "Headings > 32px MUST use tracking-tight.",
+      "Overlines/Labels MUST be Uppercase, text-xs, tracking-[0.2em].",
+      "Line Height: tight for headers (leading-none), loose for body (leading-relaxed)."
+    ]
+  },
+  "colors": {
+    "background": "#F9F9F9",
+    "surface": "#FFFFFF",
+    "primary": "#0A0A0A",
+    "primary_foreground": "#FFFFFF",
+    "muted": "#F3F4F6",
+    "border": "#E5E7EB",
+    "text_main": "#171717",
+    "text_muted": "#6B7280",
+    "status": {
+      "reliable": "#16A34A",
+      "verification_needed": "#F59E0B",
+      "suspicious": "#DC2626"
+    }
+  },
+  "layout_spacing": {
+    "strategy": "Generous Spacing + Bento Grids",
+    "dashboard_grid": "Grid Borders style. border-collapse layout with 1px border-r border-b. No heavy shadows.",
+    "rules": [
+      "Containers with borders must have internal padding (p-6 or p-8).",
+      "Mobile-First: Always start with grid-cols-1.",
+      "Optical Alignment for icons and text."
+    ]
+  },
+  "components": {
+    "buttons": "Flat, sharp edges or 4px radius max. High contrast hover states (e.g., hover:bg-black/90).",
+    "cards": "Flat background, 1px border (border-border), no shadow. Technical, auditable look.",
+    "trust_meter": "Prominent, single-metric focus. Use the specific status colors to indicate truthfulness.",
+    "tabs": "Shadcn tabs customized with sharp borders, active state uses primary text color and bottom border."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Clean, minimal, 1.5px stroke width."
+  },
+  "motion": {
+    "strategy": "Minimalist micro-interactions. Focus on auditable state changes.",
+    "hover": "Slight lift (-translate-y-1) for cards, subtle background tint for rows.",
+    "loading": "Use an ASCII art loader or a technical scanning line for the 'Verifying...' state to emphasize the 'AI analysis' aspect."
+  },
+  "pages": {
+    "landing": "Swiss Grid layout. High impact typography. Use the abstract prism image with a black/30 overlay.",
+    "verify_dashboard": "Single trusted number focus. Paste Text/URL/Image tabs front and center. Calm, uncluttered. Progressive disclosure for results.",
+    "results": "Bento grid (Mode B 'Control Room'). Trust Meter takes col-span-1 or 2, Evidence list takes col-span-2. 'Explain Like I'm 15' uses a prominent toggle with a soft pastel background (e.g., Butter Yellow) to stand out playfully against the strict Swiss Grid.",
+    "history": "Dense, tabular layout with status badges for past checks.",
+    "learning": "Card grid with images of people studying/reading to humanize the interface.",
+    "auth": "Simple, centered card layout with clear inputs and primary CTA. High contrast."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "Hero Background",
+        "url": "https://images.unsplash.com/photo-1545431613-51ec097943c6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMHByaXNtJTIwbGlnaHQlMjByZWZyYWN0aW9ufGVufDB8fHx8MTc4Mjk1NjczMnww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract prism light refraction - used for landing page hero backdrop to symbolize clarity and sorting truth from noise."
+      },
+      {
+        "category": "Learning Section Article 1",
+        "url": "https://images.unsplash.com/photo-1554696468-19f8c7a71ad5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwyfHxtYWduaWZ5aW5nJTIwZ2xhc3MlMjBuZXdzcGFwZXJ8ZW58MHx8fHwxNzgyOTU2NzMyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Person holding magnifying glass over newspaper - represents deep investigation."
+      },
+      {
+        "category": "Learning Section Article 2",
+        "url": "https://images.unsplash.com/photo-1689799514696-b16af9b53753?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjByZWFkaW5nJTIwbmV3cyUyMG9uJTIwcGhvbmV8ZW58MHx8fHwxNzgyOTU2NzMyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Woman reading news on phone - represents daily media consumption."
+      }
+    ]
+  },
+  "testing": {
+    "rules": [
+      "All interactive and key informational elements MUST include a data-testid attribute.",
+      "Use kebab-case, role-based naming (e.g., data-testid='verify-submit-button')."
+    ]
+  }
+}
